@@ -73,6 +73,9 @@ h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;letter-spacing:
 .theme h3{font-size:22px;margin:0 28px 8px}
 .theme p{margin:0 28px;color:var(--muted);font-size:16px}
 .theme div{padding:22px 0}
+.theme.one{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.theme.one img{max-height:none}
+.more-link{display:inline-block;margin:14px 28px 0;font-weight:600;color:var(--blue)}
 
 /* mini news / pubs */
 .news-mini{list-style:none;margin:0;padding:0}
