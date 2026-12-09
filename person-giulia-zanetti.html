@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giulia Zanetti | Membrane Architecture Laboratory</title>
+<meta name="description" content="Giulia Zanetti, Principal investigator, Zanetti lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=cacdfc71">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="var(--pink)"/><circle cx="23" cy="9" r="6" fill="var(--blue)"/><circle cx="9" cy="23" r="6" fill="var(--green)"/><circle cx="23" cy="23" r="6" fill="var(--yellow)"/></svg><span>Zanetti lab</span></a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="people.html" aria-current="page">People</a><a href="lab-pictures.html">Lab pictures</a><a href="publications.html">Publications</a><a href="news.html">News</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="phead"><div class="wrap"><p class="back"><a href="people.html">← People</a></p><h1>Giulia Zanetti</h1><p class="lead">Principal investigator</p></div></section>
+<section class="band">
+<div class="wrap profile">
+  <img src="images/giulia.jpg" alt="Giulia Zanetti">
+  <div>
+    <p class="mails">g.zanetti at bbk.ac.uk<br>giulia.zanetti at crick.ac.uk</p>
+    <p><a class="btn ghost dark-text" href="https://orcid.org/0000-0003-1905-0342">ORCID profile</a></p>
+    <div class="bio"></div>
+  </div>
+</div>
+</section>
+
+</main>
+<section class="logos" aria-label="Institutions and funders"><div class="wrap logos-in"><span><img src="images/logo-ukri.png" alt="UK Research and Innovation" loading="lazy"></span><a href="https://www.crick.ac.uk/"><img src="images/logo-crick.jpg" alt="The Francis Crick Institute" loading="lazy"></a><a href="http://www.bbk.ac.uk/"><img src="images/logo-bbk.jpg" alt="Birkbeck, University of London" loading="lazy"></a><span><img src="images/logo-ucl.png" alt="University College London" loading="lazy"></span><a href="http://www.ismb.lon.ac.uk/"><img src="images/logo-ismb.jpg" alt="Institute of Structural and Molecular Biology" loading="lazy"></a></div></section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="var(--pink)"/><circle cx="23" cy="9" r="6" fill="var(--blue)"/><circle cx="9" cy="23" r="6" fill="var(--green)"/><circle cx="23" cy="23" r="6" fill="var(--yellow)"/></svg><span class="bn"><small>Zanetti lab</small>Membrane Architecture Laboratory</span></a><p>Cryo-tomography of coats. Part of the Institute of Structural and Molecular Biology at Birkbeck, currently seconded to the Francis Crick Institute.</p></div>
+    <div><h3>Contact</h3><p>The Francis Crick Institute, 1 Midland Road, London NW1 1AT</p><p>g.zanetti at bbk.ac.uk<br>giulia.zanetti at crick.ac.uk</p></div>
+    <div><h3>Explore</h3><p class="foot-nav"><a href="index.html">Home</a><a href="research.html">Research</a><a href="people.html" aria-current="page">People</a><a href="lab-pictures.html">Lab pictures</a><a href="publications.html">Publications</a><a href="news.html">News</a></p></div>
+  </div>
+</footer>
+<div class="lightbox" hidden><button class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+<script>
+{
+  const lb=document.querySelector('.lightbox');
+  if(lb){
+    const im=lb.querySelector('img'),cap=lb.querySelector('p');
+    document.querySelectorAll('[data-lb]').forEach(a=>a.addEventListener('click',ev=>{
+      ev.preventDefault();im.src=a.getAttribute('href');im.alt=a.dataset.lb;cap.innerHTML=a.nextElementSibling?a.nextElementSibling.innerHTML:'';lb.hidden=false;
+    }));
+    const close=()=>{lb.hidden=true;im.src='';};
+    lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target.classList.contains('lb-close'))close();});
+    document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close();});
+  }
+  /* gallery: place photos left-to-right into the shortest column, so newest stay on top */
+  const g=document.querySelector('.gallery');
+  if(g){
+    const items=[...g.children];
+    const lay=()=>{
+      const n=window.innerWidth<640?1:window.innerWidth<1000?2:3;
+      if(g.dataset.n==String(n))return; g.dataset.n=n;
+      g.innerHTML='';const cols=[],h=[];
+      for(let i=0;i<n;i++){const c=document.createElement('div');c.className='gcol';g.appendChild(c);cols.push(c);h.push(0);}
+      items.forEach(it=>{const im=it.querySelector('img');const r=(im.naturalHeight&&im.naturalWidth)?im.naturalHeight/im.naturalWidth:(+im.getAttribute('height')/+im.getAttribute('width')||0.75);
+        let k=h.indexOf(Math.min(...h));cols[k].appendChild(it);h[k]+=r+0.25;});
+      g.classList.add('cols');
+    };
+    lay();addEventListener('resize',lay);
+  }
+}
+</script>
+</body>
+</html>

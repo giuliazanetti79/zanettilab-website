@@ -126,7 +126,15 @@ h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;letter-spacing:
 .sub{font-size:26px;margin:clamp(48px,6vw,72px) 0 24px}
 .sub.first{margin-top:0}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,42vw),1fr));gap:30px 20px;align-items:start}
-.person{margin:0}
+.person{display:block;text-decoration:none;color:var(--ink)}
+.person figure{margin:0}
+.person:hover strong{color:var(--blue)}
+.back{margin:0 0 10px;font-size:15px}.back a{text-decoration:none;font-weight:600}
+.profile{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px 48px;align-items:start}
+.profile img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:var(--r);background:var(--soft)}
+.profile .mails{color:var(--muted);margin-top:0}
+.bio{max-width:65ch;font-size:17px}
+.bio:empty{display:none}
 .person img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:var(--r);background:var(--soft);transition:transform .3s}
 .person:hover img{transform:scale(1.02)}
 .person figcaption{display:flex;flex-direction:column;margin-top:14px;line-height:1.4}
@@ -189,6 +197,8 @@ h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;letter-spacing:
   .top nav{width:100%;margin:0 -8px}
   .top nav a{padding:8px 10px;font-size:14px}
   .pi{grid-template-columns:minmax(0,1fr)}
+  .profile{grid-template-columns:minmax(0,1fr)}
+  .profile img{max-width:280px}
   .pi img{max-width:240px}
   .years .year,.timeline .ty{grid-template-columns:minmax(0,1fr);gap:0}
   .year h2,.ty h2{padding-top:24px}
