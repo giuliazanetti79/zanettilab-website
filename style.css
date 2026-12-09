@@ -101,7 +101,7 @@ h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;letter-spacing:
 /* team faces */
 .faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px;align-items:end}
 .face{text-decoration:none;color:var(--ink);text-align:center}
-.face img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 3px var(--wash),0 0 0 5px rgba(22,25,31,.08);transition:box-shadow .25s,transform .25s}
+.face img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:12px;box-shadow:0 0 0 3px var(--wash),0 0 0 5px rgba(22,25,31,.08);transition:box-shadow .25s,transform .25s}
 .face:nth-child(4n+1) img{--c:var(--green)}.face:nth-child(4n+2) img{--c:var(--blue)}.face:nth-child(4n+3) img{--c:var(--pink)}.face:nth-child(4n) img{--c:var(--yellow)}
 .face:hover img{box-shadow:0 0 0 3px var(--wash),0 0 0 6px var(--c);transform:translateY(-3px)}
 .face span{display:block;margin-top:10px;font:500 15px var(--head)}
@@ -127,7 +127,7 @@ h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;letter-spacing:
 .sub.first{margin-top:0}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,42vw),1fr));gap:30px 20px;align-items:start}
 .person{margin:0}
-.person img{width:100%;height:auto;border-radius:var(--r);background:var(--soft);transition:transform .3s}
+.person img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:var(--r);background:var(--soft);transition:transform .3s}
 .person:hover img{transform:scale(1.02)}
 .person figcaption{display:flex;flex-direction:column;margin-top:14px;line-height:1.4}
 .person strong{font:600 18px var(--head)}
